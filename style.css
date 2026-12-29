@@ -1,0 +1,693 @@
+body {
+  background-image: url("img.png");
+  background-size: cover;
+  background-position: center;
+  background-color: white;
+  font-family: "Noto Serif Bengali", serif;
+}
+
+h1,
+h2 {
+  font-family: "Playfair Display", serif;
+}
+.fixation {
+  font-size: 60px;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 100px;
+}
+
+.blank {
+  height: 0;
+}
+
+.sentence {
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.prompt {
+  font-size: 20px;
+  margin-top: 20px;
+  color: #333;
+}
+
+.cardinality-container {
+  width: 90%;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.cardinality-sentence {
+  font-family: "Noto Serif Bengali", serif;
+  font-size: 25px;
+  margin-bottom: 20px;
+}
+
+.cardinality-image {
+  display: block;
+  width: 650px;
+  max-width: 90%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.cardinality-question {
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+#cardinality-estimate {
+  width: 100px;
+  padding: 10px;
+  font-size: 22px;
+  text-align: center;
+}
+
+.production-container {
+  width: 90%;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.production-image {
+  display: block;
+  width: 700px;
+  max-width: 90%;
+  height: auto;
+  margin: 25px auto;
+}
+
+.production-prompt {
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.production-button {
+  font-size: 18px;
+  padding: 12px 24px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+#microphone-status {
+  margin-top: 15px;
+  font-weight: bold;
+}
+/* ============================================================
+   LANDING PAGE
+   ============================================================ */
+
+/* Remove the browser's default outside spacing */
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+/* Center the complete greeting screen */
+body.landing-active #jspsych-content {
+  min-height: 100vh;
+  width: min(92%, 960px);
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 42px 36px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 24px;
+  box-shadow: 0 12px 35px rgba(55, 45, 130, 0.16);
+
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+/* Keep the greeting text centered */
+body.landing-active #jspsych-html-button-response-stimulus {
+  width: 100%;
+}
+
+/* Main heading */
+.landing-title {
+  margin: 0 0 16px;
+
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(3.2rem, 7vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+
+  color: #17143b;
+  text-shadow: 0 2px 8px rgba(255, 255, 255, 0.6);
+}
+
+/* Main explanatory sentence */
+.landing-subtitle {
+  max-width: 760px;
+  margin: 0 auto 16px;
+
+  font-family: Arial, sans-serif;
+  font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+  line-height: 1.5;
+
+  color: #211d4f;
+}
+
+/* Accent-coloured session information */
+.landing-duration {
+  margin: 0 0 30px;
+
+  font-family: Arial, sans-serif;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 600;
+
+  color: #5142b8;
+}
+
+/* Position the jsPsych button below the text */
+body.landing-active #jspsych-html-button-response-btngroup {
+  display: flex;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+/* Filled CTA button */
+body.landing-active .jspsych-btn {
+  min-width: 155px;
+  padding: 14px 32px;
+
+  border: 1px solid rgba(46, 39, 145, 0.35);
+  border-radius: 999px;
+
+  background: linear-gradient(135deg, #5546c9, #3369d6);
+  color: #ffffff;
+
+  font-family: Arial, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(65, 55, 170, 0.35);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+/* Hover animation */
+body.landing-active .jspsych-btn:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+  box-shadow: 0 12px 26px rgba(65, 55, 170, 0.48);
+}
+
+/* Pressed state */
+body.landing-active .jspsych-btn:active {
+  transform: translateY(-1px);
+  box-shadow: 0 7px 16px rgba(65, 55, 170, 0.38);
+}
+
+/* Keyboard focus */
+body.landing-active .jspsych-btn:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.95);
+  outline-offset: 4px;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+  body.landing-active #jspsych-content {
+    width: 92%;
+    padding: 32px 22px;
+    border-radius: 18px;
+  }
+
+  .landing-subtitle {
+    font-size: 1.05rem;
+  }
+
+  .landing-duration {
+    font-size: 1rem;
+  }
+
+  body.landing-active .jspsych-btn {
+    width: 100%;
+    max-width: 230px;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  body.landing-active .jspsych-btn {
+    transition: none;
+  }
+
+  body.landing-active .jspsych-btn:hover,
+  body.landing-active .jspsych-btn:active {
+    transform: none;
+  }
+}
+/* All jsPsych buttons */
+.jspsych-btn,
+.production-button {
+  min-width: 150px;
+  padding: 14px 30px;
+
+  border: 1px solid rgba(46, 39, 145, 0.35);
+  border-radius: 999px;
+
+  background: linear-gradient(135deg, #5546c9, #3369d6);
+  color: #ffffff;
+
+  font-family: Arial, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(65, 55, 170, 0.35);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+/* All jsPsych button hover states */
+.jspsych-btn:hover,
+.production-button:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+  box-shadow: 0 12px 26px rgba(65, 55, 170, 0.48);
+}
+
+/* Pressed state */
+.jspsych-btn:active,
+.production-button:active {
+  transform: translateY(-1px);
+  box-shadow: 0 7px 16px rgba(65, 55, 170, 0.38);
+}
+
+/* Keyboard focus */
+.jspsych-btn:focus-visible,
+.production-button:focus-visible {
+  outline: 3px solid rgba(85, 70, 201, 0.45);
+  outline-offset: 4px;
+}
+
+/* Smaller buttons on mobile */
+@media (max-width: 600px) {
+  .jspsych-btn,
+  .production-button {
+    width: 100%;
+    max-width: 230px;
+  }
+}
+
+/* Reduced-motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .jspsych-btn,
+  .production-button {
+    transition: none;
+  }
+
+  .jspsych-btn:hover,
+  .jspsych-btn:active,
+  .production-button:hover,
+  .production-button:active {
+    transform: none;
+  }
+}
+/* All jsPsych buttons */
+.jspsych-btn,
+.production-button {
+  min-width: 150px;
+  padding: 14px 30px;
+
+  border: 1px solid rgba(46, 39, 145, 0.35);
+  border-radius: 999px;
+
+  background: linear-gradient(135deg, #5546c9, #3369d6);
+  color: #ffffff;
+
+  font-family: Arial, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(65, 55, 170, 0.35);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+/* All jsPsych button hover states */
+.jspsych-btn:hover,
+.production-button:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+  box-shadow: 0 12px 26px rgba(65, 55, 170, 0.48);
+}
+
+/* Pressed state */
+.jspsych-btn:active,
+.production-button:active {
+  transform: translateY(-1px);
+  box-shadow: 0 7px 16px rgba(65, 55, 170, 0.38);
+}
+
+/* Keyboard focus */
+.jspsych-btn:focus-visible,
+.production-button:focus-visible {
+  outline: 3px solid rgba(85, 70, 201, 0.45);
+  outline-offset: 4px;
+}
+
+/* Smaller buttons on mobile */
+@media (max-width: 600px) {
+  .jspsych-btn,
+  .production-button {
+    width: 100%;
+    max-width: 230px;
+  }
+}
+
+/* Reduced-motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .jspsych-btn,
+  .production-button {
+    transition: none;
+  }
+
+  .jspsych-btn:hover,
+  .jspsych-btn:active,
+  .production-button:hover,
+  .production-button:active {
+    transform: none;
+  }
+}
+/* ============================================================
+   IMAGE SIZE AND GRADIENT FRAME
+   ============================================================ */
+
+.image-frame {
+  display: block;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  margin: 24px auto;
+  line-height: 0;
+}
+
+
+.image-frame img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+
+  border-radius: 15px;
+  box-shadow: 0 3px 12px rgba(32, 27, 91, 0.2);
+}
+
+/* Truth-value judgment images */
+.tvj-image {
+  width: 620px;
+}
+
+/* Cardinality images */
+.cardinality-image {
+  width: 750px;
+}
+
+/* Production images */
+.production-image {
+  width: 800px;
+}
+
+/* Practice images */
+.practice-image {
+  width: 500px;
+}
+
+/* Mobile adjustment */
+@media (max-width: 700px) {
+  .image-frame {
+    padding: 12px;
+    border-radius: 20px;
+  }
+
+  .tvj-image,
+  .cardinality-image,
+  .production-image,
+  .practice-image {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+#jspsych-progressbar-container {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  top: auto;
+  z-index: 1000;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 12px 8px;
+  background: rgba(255, 255, 255, 0.95);
+  border-top: 1px solid rgba(80, 70, 170, 0.2);
+}
+
+#jspsych-progressbar-container span {
+  display: block;
+  margin: 0 auto 3px;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #393174;
+  text-align: center;
+}
+
+#jspsych-progressbar-outer {
+  width: min(800px, 90%);
+  height: 8px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(100, 90, 170, 0.18);
+}
+
+#jspsych-progressbar-inner {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5546c9, #3369d6);
+  transition: width 0.35s ease;
+}
+html,
+body {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+  overflow: hidden;
+}
+
+.jspsych-content {
+  width: 100%;
+  max-width: 100%;
+  padding: 10px 20px 60px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.sentence {
+  font-size: clamp(22px, 2.5vw, 34px);
+  line-height: 1.3;
+  margin: 8px auto 10px;
+}
+
+.prompt {
+  font-size: 18px;
+  line-height: 1.3;
+  margin: 8px auto;
+}
+
+.image-frame {
+  width: 100%;
+  height: 52vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 8px auto;
+}
+
+.tvj-image,
+.practice-image,
+.cardinality-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(70vw, 520px);
+  max-height: 48vh;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.cardinality-container {
+  width: 100%;
+  text-align: center;
+}
+
+.cardinality-question {
+  font-size: 24px;
+  margin: 15px 0;
+}
+
+.fixation {
+  font-size: 60px;
+  text-align: center;
+}
+/* ============================================================
+   EXPERIMENT IMAGE STYLING
+   ============================================================ */
+
+/* Keep the page horizontally contained without hiding vertical content */
+html,
+body {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* Leave room for the fixed progress bar */
+#jspsych-content {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 10px 20px 85px;
+  text-align: center;
+}
+
+/* Sentence above the image */
+.sentence {
+  max-width: 900px;
+  margin: 8px auto 10px;
+  font-size: clamp(22px, 2.5vw, 34px);
+  line-height: 1.3;
+}
+
+/* Instructions below the image */
+.prompt {
+  margin: 8px auto;
+  font-size: 18px;
+  line-height: 1.3;
+  color: #333;
+}
+
+/* Apply image sizing and gradient framing to images already in your JavaScript */
+.jspsych-content img {
+  display: block;
+  width: auto !important;
+  height: auto;
+  max-width: min(88vw, 560px);
+  max-height: 42vh;
+  margin: 12px auto 18px;
+  object-fit: contain;
+}
+
+/* Truth-value judgment images */
+.jspsych-html-keyboard-response .sentence + img {
+  max-width: min(88vw, 560px);
+  max-height: 42vh;
+}
+
+/* Cardinality images */
+.cardinality-image {
+  max-width: min(88vw, 650px) !important;
+  max-height: 42vh;
+}
+
+/* Production images */
+.production-image {
+  max-width: min(88vw, 700px) !important;
+  max-height: 46vh;
+}
+
+/* Practice images */
+.practice-image {
+  max-width: min(88vw, 500px) !important;
+  max-height: 40vh;
+}
+
+/* Cardinality layout */
+.cardinality-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.cardinality-sentence {
+  font-family: "Noto Serif Bengali", serif;
+  font-size: 25px;
+  margin-bottom: 20px;
+}
+
+.cardinality-question {
+  margin: 15px 0;
+  font-size: 24px;
+}
+
+/* Smaller screens */
+@media (max-width: 700px) {
+  #jspsych-content {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .jspsych-content img {
+    max-width: 92vw;
+    max-height: 36vh;
+    padding: 8px;
+    border-radius: 16px;
+  }
+
+  .sentence {
+    font-size: 22px;
+  }
+
+  .prompt {
+    font-size: 16px;
+  }
+}
+.start-screen {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.start-screen h1 {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  margin: 0 0 10px;
+}
+
+.start-screen .instruction-bangla {
+  color: #5142b8;
+  margin: 0 0 40px;
+}
+
+body.start-screen-active .jspsych-btn {
+  font-size: 1.4rem;
+  padding: 18px 46px;
+  min-width: 200px;
+}
